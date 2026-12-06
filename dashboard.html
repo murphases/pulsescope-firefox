@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PulseScope — Creator Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">P</span>
+        <div>
+          <strong>PulseScope</strong>
+          <small>Creator Intelligence</small>
+        </div>
+      </div>
+
+      <nav id="mainNav">
+        <button class="nav-item active" data-section="discover"><i>⌁</i> Descobrir &amp; Outliers</button>
+        <button class="nav-item" data-section="keywords"><i>⌕</i> Palavras-chave</button>
+        <button class="nav-item" data-section="youtube"><i>▶</i> YouTube &amp; Canais</button>
+        <button class="nav-item" data-section="social"><i>✦</i> Social Radar</button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="local-summary">
+          <span>Base local capturada</span>
+          <div class="mini-stats">
+            <div><small>Vídeos</small><b id="sideVideos">0</b></div>
+            <div><small>Posts X</small><b id="sideX">0</b></div>
+            <div><small>Sons TT</small><b id="sideSounds">0</b></div>
+          </div>
+        </div>
+        <button id="clearDataBtn" class="plain danger">✕ Limpar dados locais</button>
+        <button id="themeToggle" class="plain">◐ Alternar contraste</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header>
+        <div>
+          <p class="eyebrow" id="sectionEyebrow">DESCOBRIR &amp; OUTLIERS</p>
+          <h1 id="viewTitle">Outliers &amp; Vídeos em Aceleração</h1>
+        </div>
+        <div class="header-tools">
+          <label class="country-wrap" title="País / Idioma da pesquisa">
+            <select id="countrySelect" class="country">
+              <option value="BR">🇧🇷 Brasil (PT)</option>
+              <option value="US">🇺🇸 Estados Unidos (EN)</option>
+              <option value="PT">🇵🇹 Portugal (PT)</option>
+              <option value="ES">🇪🇸 Espanha (ES)</option>
+              <option value="MX">🇲🇽 México (ES)</option>
+              <option value="AR">🇦🇷 Argentina (ES)</option>
+              <option value="GB">🇬🇧 Reino Unido (EN)</option>
+              <option value="FR">🇫🇷 França (FR)</option>
+              <option value="DE">🇩🇪 Alemanha (DE)</option>
+              <option value="JP">🇯🇵 Japão (JA)</option>
+              <option value="IN">🇮🇳 Índia (EN)</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div id="subTabs" class="subtabs"></div>
+
+      <section class="search-area">
+        <div class="searchbox">
+          <span>⌕</span>
+          <input id="queryInput" placeholder="Pesquise nicho, tema, palavra-chave, canal ou @perfil..." autocomplete="off">
+          <kbd>Enter</kbd>
+        </div>
+        <div id="extraControls" class="extra-controls"></div>
+        <button id="searchButton" class="primary">Analisar</button>
+      </section>
+
+      <section class="metric-strip">
+        <article>
+          <span id="m1Label">Resultados</span>
+          <strong id="m1Val">0</strong>
+          <small id="m1Sub">dados reais ao vivo</small>
+        </article>
+        <article>
+          <span id="m2Label">VPH médio</span>
+          <strong id="m2Val">—</strong>
+          <small id="m2Sub" class="up">visualizações / hora</small>
+        </article>
+        <article>
+          <span id="m3Label">Outliers (≥2x)</span>
+          <strong id="m3Val">0</strong>
+          <small id="m3Sub">acima da média do canal</small>
+        </article>
+        <article>
+          <span id="m4Label">País ativo</span>
+          <strong id="m4Val">BR</strong>
+          <small id="m4Sub">YouTube + Google Trends</small>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="main-column">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" id="resultsEyebrow">RESULTADOS</p>
+              <h2 id="resultsTitle">Sinais encontrados</h2>
+            </div>
+            <div id="inlineFilters" class="filters"></div>
+          </div>
+          <div id="statusBar" class="status-bar hidden"></div>
+          <div id="resultsContainer" class="results-container"></div>
+        </section>
+
+        <aside class="radar">
+          <div class="radar-card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">RISING VPH</p>
+                <h2>Radar de velocidade</h2>
+              </div>
+              <span class="live" id="radarStatus">PRONTO</span>
+            </div>
+            <div class="chart" id="vphChart">
+              <div class="chart-empty">Execute uma busca para gerar a curva de VPH real.</div>
+            </div>
+            <div id="radarTopics"></div>
+          </div>
+
+          <div class="radar-card terms">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">COUNTRY TOP</p>
+                <h2>Em alta no país</h2>
+              </div>
+              <button id="refreshCountryTop" class="plain">Atualizar</button>
+            </div>
+            <div id="countryTopSide"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

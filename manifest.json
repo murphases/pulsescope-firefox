@@ -1,0 +1,56 @@
+{
+  "manifest_version": 2,
+  "name": "PulseScope — Creator Intelligence",
+  "version": "1.0.0",
+  "description": "Inteligência para criadores no Firefox: Outliers, Trending Videos, Rising VPH, Palavras-chave, Canais, X, TikTok e Instagram.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "*://*.youtube.com/*",
+    "*://suggestqueries.google.com/*",
+    "*://trends.google.com/*",
+    "*://www.googleapis.com/*",
+    "*://*.tiktok.com/*",
+    "*://ads.tiktok.com/*",
+    "*://*.instagram.com/*",
+    "*://x.com/*",
+    "*://twitter.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pulsescope@creator-intelligence.local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "browser_action": {
+    "default_title": "Abrir PulseScope",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/pulse.svg",
+      "96": "icons/pulse.svg"
+    }
+  },
+  "background": {
+    "scripts": ["lib/parsers.js", "background.js"]
+  },
+  "icons": {
+    "48": "icons/pulse.svg",
+    "96": "icons/pulse.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.tiktok.com/*",
+        "*://ads.tiktok.com/*",
+        "*://x.com/*",
+        "*://twitter.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

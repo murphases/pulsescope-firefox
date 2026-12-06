@@ -1,0 +1,366 @@
+#pulsescope-badge {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  z-index: 2147483647 !important;
+  background: #141923 !important;
+  color: #f5f7fb !important;
+  border: 1px solid #354563 !important;
+  border-radius: 12px !important;
+  padding: 9px 12px !important;
+  font: 600 12px/1.2 system-ui, -apple-system, sans-serif !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  display: flex !important;
+  gap: 8px !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#pulsescope-badge b {
+  background: #316dff !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  padding: 3px 6px !important;
+  font-size: 11px !important;
+}
+#pulsescope-badge small {
+  color: #4ae4a7 !important;
+  font-weight: 700 !important;
+}
+
+/* In-flow card metrics bar (YouTube Home/Search/Channel) */
+.ps-card-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin: 6px 0 8px 0 !important;
+  align-items: center !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+.ps-card-bar .ps-vph,
+.ps-card-bar .ps-out,
+.ps-card-bar .ps-avg {
+  padding: 2px 7px !important;
+  border-radius: 5px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+.ps-card-bar .ps-vph {
+  background: #172846 !important;
+  color: #9fc0ff !important;
+  border: 1px solid #2b4575 !important;
+}
+.ps-card-bar .ps-vph.hot {
+  background: #11342a !important;
+  color: #4ae4a7 !important;
+  border-color: #2c7a5f !important;
+}
+.ps-card-bar .ps-avg {
+  background: #1b202c !important;
+  color: #9ba7be !important;
+  border: 1px solid #2c3547 !important;
+}
+.ps-card-bar .ps-out.norm { background: #1e2433 !important; color: #cbd5e8 !important; border: 1px solid #353f54 !important; }
+.ps-card-bar .ps-out.good { background: #143d2e !important; color: #5ef0b5 !important; border: 1px solid #4ae4a7 !important; }
+.ps-card-bar .ps-out.hot { background: #701748 !important; color: #ff9ec2 !important; border: 1px solid #fe4f8b !important; }
+.ps-card-bar .ps-out.mega { background: linear-gradient(135deg, #fe4f8b, #ff9f43) !important; color: #fff !important; border: 1px solid #ffd28c !important; }
+
+/* Thumbnail overlay badges (Instagram, TikTok) */
+.ps-thumb-badge {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  gap: 4px !important;
+  align-items: center !important;
+  pointer-events: none !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+.ps-thumb-badge .ps-vph,
+.ps-thumb-badge .ps-out {
+  padding: 3px 7px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+}
+.ps-thumb-badge .ps-vph {
+  background: rgba(15, 24, 44, 0.9) !important;
+  color: #9fc0ff !important;
+  border: 1px solid rgba(74, 124, 255, 0.55) !important;
+}
+.ps-thumb-badge .ps-vph.hot {
+  background: rgba(17, 52, 42, 0.92) !important;
+  color: #4ae4a7 !important;
+  border-color: rgba(74, 228, 167, 0.6) !important;
+}
+.ps-thumb-badge .ps-out.norm { background: rgba(25, 30, 42, 0.9) !important; color: #cbd5e8 !important; border: 1px solid rgba(255, 255, 255, 0.18) !important; }
+.ps-thumb-badge .ps-out.good { background: rgba(20, 61, 46, 0.94) !important; color: #5ef0b5 !important; border: 1px solid #4ae4a7 !important; }
+.ps-thumb-badge .ps-out.hot { background: rgba(112, 23, 72, 0.94) !important; color: #ff9ec2 !important; border: 1px solid #fe4f8b !important; }
+.ps-thumb-badge .ps-out.mega { background: linear-gradient(135deg, #fe4f8b, #ff9f43) !important; color: #fff !important; border: 1px solid #ffd28c !important; }
+
+/* Video / Shorts / TikTok / Search Scorecard */
+#pulsescope-inspector,
+#pulsescope-floating-card,
+#pulsescope-search-panel {
+  background: #141923;
+  color: #f5f7fb;
+  border: 1px solid #2e3b55;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+#pulsescope-floating-card,
+#pulsescope-search-panel.ps-floating-search {
+  position: fixed !important;
+  right: 20px !important;
+  top: 76px !important;
+  width: 316px !important;
+  max-height: calc(100vh - 150px) !important;
+  overflow-y: auto !important;
+  z-index: 2147483640 !important;
+}
+.ps-search-term {
+  font-size: 12px;
+  color: #94a1b8;
+  margin-bottom: 10px;
+}
+.ps-search-term b { color: #fff; }
+.ps-subhead {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8f9bb3;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin: 10px 0 6px;
+}
+.ps-bars-svg { width: 100%; height: 56px; display: block; }
+.ps-bar-rect { fill: #4a7cff; opacity: .85; }
+.ps-bar-rect.hot { fill: #4ae4a7; opacity: 1; }
+.ps-tags a {
+  font-size: 11px;
+  background: #1c2436;
+  color: #a9b8d4;
+  border: 1px solid #2c3852;
+  padding: 3px 7px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.ps-tags a:hover { border-color: #4a7cff; color: #fff; }
+.ps-questions {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.ps-questions a {
+  font-size: 11px;
+  color: #cbd5e8;
+  background: #10141c;
+  border: 1px solid #242d3f;
+  border-radius: 7px;
+  padding: 6px 8px;
+  text-decoration: none;
+}
+.ps-questions a:hover { border-color: #4a7cff; color: #fff; }
+.ps-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.ps-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #316dff;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.ps-pill {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #232c3f;
+  color: #b8c6e0;
+}
+.ps-pill.hot { background: #4e1736; color: #ff9ec2; }
+
+.ps-compare { margin-bottom: 12px; }
+.ps-compare-labels { display: flex; justify-content: space-between; font-size: 11px; color: #94a1b8; margin-bottom: 5px; }
+.ps-compare-labels b { color: #fff; }
+
+.ps-prog {
+  margin-bottom: 12px;
+  background: #10141c;
+  border: 1px solid #242d3f;
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+.ps-prog-svg {
+  width: 100%;
+  height: 74px;
+  display: block;
+  overflow: visible;
+}
+.ps-prog-area { fill: rgba(74, 124, 255, 0.22); }
+.ps-prog-line { fill: none; stroke: #4a7cff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ps-prog-avg { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.ps-prog-dot { fill: #4ae4a7; stroke: #10141c; stroke-width: 1.5; }
+.ps-prog-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #7c89a3;
+  margin-top: 4px;
+}
+.ps-bar-track {
+  position: relative;
+  height: 7px;
+  background: #222938;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ps-bar-fill { height: 100%; background: #4a7cff; border-radius: 999px; }
+.ps-bar-fill.hot { background: linear-gradient(90deg, #fe4f8b, #ff9f43); }
+.ps-bar-avg { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; opacity: .85; }
+
+.ps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ps-grid small { display: block; color: #8f9bb3; font-size: 11px; }
+.ps-grid b { font-size: 14px; color: #fff; }
+
+.ps-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ps-checklist span {
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #1d2332;
+  color: #9ba7be;
+}
+.ps-checklist span.ok {
+  background: #13342a;
+  color: #4ae4a7;
+}
+
+.ps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.ps-tags span {
+  font-size: 11px;
+  background: #1c2436;
+  color: #a9b8d4;
+  border: 1px solid #2c3852;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.ps-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: #316dff;
+  color: #fff;
+  font-weight: 650;
+  font-size: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.ps-btn:hover { background: #4279ff; }
+
+/* Channel Banner */
+#pulsescope-channel-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #141923;
+  color: #f5f7fb;
+  border: 1px solid #2e3b55;
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin: 12px 24px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.ps-ch-brand { display: flex; align-items: center; gap: 10px; }
+.ps-ch-brand strong { display: block; font-size: 13px; }
+.ps-ch-brand small { display: block; font-size: 11px; color: #8f9bb3; }
+.ps-ch-metrics { display: flex; flex-wrap: wrap; gap: 18px; }
+.ps-ch-metrics small { display: block; font-size: 10px; color: #8f9bb3; }
+.ps-ch-metrics b { font-size: 14px; color: #fff; }
+.ps-ch-btn {
+  border: 0;
+  border-radius: 8px;
+  background: #316dff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* In-page collapsible drawer */
+#pulsescope-drawer {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  bottom: 70px !important;
+  width: 340px !important;
+  z-index: 2147483646 !important;
+  background: #11151e !important;
+  color: #f5f7fb !important;
+  border: 1px solid #2e3b55 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+  display: none !important;
+  flex-direction: column !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  overflow: hidden !important;
+}
+#pulsescope-drawer.open { display: flex !important; }
+.psd-head { display: flex; align-items: center; gap: 10px; padding: 14px; border-bottom: 1px solid #242d3f; }
+.psd-logo { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #316dff; font-weight: 800; font-size: 14px; }
+.psd-head strong { display: block; font-size: 14px; }
+.psd-head small { display: block; font-size: 11px; color: #4ae4a7; }
+.psd-close { margin-left: auto; background: #1c2333; color: #cbd5e8; border: 0; border-radius: 7px; width: 28px; height: 28px; cursor: pointer; }
+.psd-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px 0; }
+.psd-tab { background: #19202e; color: #9ba7be; border: 1px solid #2a3449; border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.psd-tab.active { background: #233866; color: #fff; border-color: #4a7cff; }
+.psd-search { display: flex; gap: 6px; padding: 10px 12px; }
+.psd-search input { flex: 1; background: #171c27; border: 1px solid #2e384e; border-radius: 8px; padding: 8px 10px; color: #fff; font-size: 12px; outline: none; }
+.psd-search button { background: #316dff; color: #fff; border: 0; border-radius: 8px; padding: 0 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
+.psd-body { flex: 1; overflow-y: auto; padding: 0 12px 12px; display: grid; gap: 8px; align-content: start; }
+.psd-item { display: block; background: #171c27; border: 1px solid #273145; border-radius: 10px; padding: 10px; text-decoration: none; color: #f5f7fb; }
+.psd-item:hover { border-color: #4a7cff; }
+.psd-item strong { display: block; font-size: 12px; line-height: 1.35; margin-bottom: 4px; }
+.psd-item small { display: block; font-size: 11px; color: #94a1b8; }
+.psd-mult { display: inline-block; background: #491633; color: #ff9bbd; padding: 1px 5px; border-radius: 4px; font-size: 11px; margin-right: 4px; }
+.psd-empty { font-size: 12px; color: #94a1b8; text-align: center; padding: 20px 10px; line-height: 1.5; }
+.psd-foot { padding: 12px; border-top: 1px solid #242d3f; }
+.psd-primary { width: 100%; background: #316dff; color: #fff; border: 0; border-radius: 9px; padding: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+.psd-primary:hover { background: #4279ff; }
